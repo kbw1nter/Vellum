@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Build e empacotamento do Electron
+dist/
+out/
+release/
+build/
+
+# Arquivos do macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Variáveis de ambiente e editores
+.env
+.env.local
+.vscode/
+.idea/
+
+# PDFs de teste soltos na raiz (opcional: remova se quiser versionar algum exemplo)
+*.pdf

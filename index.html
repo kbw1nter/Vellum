@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellum · PDF Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body data-theme="lace">
+
+  <!-- ===== TELA 1: HOME (OPEN A PDF) ===== -->
+  <section id="home-view">
+    <header class="home-header">
+      <span class="home-logo">Vellum</span>
+      <span class="home-tag">PDF READER</span>
+    </header>
+
+    <div class="home-main">
+      <!-- Coluna Esquerda -->
+      <div class="home-left">
+        <div class="home-hero">
+          <h1 class="brand-title">Vellum</h1>
+
+          <button id="btn-choose-file" class="btn-primary">
+            <span class="btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              Choose File
+            </span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <div id="drop-zone" class="drop-zone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>or drop a PDF here</span>
+          </div>
+        </div>
+
+        <!-- Lista Dinâmica de Recent Files -->
+        <div class="recent-section">
+          <div class="recent-header">
+            <span>RECENT FILES</span>
+            <span id="recent-count">00</span>
+          </div>
+          <div id="recent-list" class="recent-list">
+            <!-- Preenchido automaticamente pelo app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita (Estante Dinâmica em Couro) -->
+      <div class="shelf-preview">
+        <span class="shelf-label shelf-top-left">ON THE SHELF</span>
+
+        <!-- Card clicável com a capa do PDF mais recente -->
+        <div id="shelf-card" class="shelf-card">
+          <img id="shelf-cover-img" class="shelf-cover-img hidden" alt="Capa do PDF" />
+          <div id="shelf-empty" class="shelf-card-inner">
+            <span class="book-genre">LIBRARY</span>
+            <h2 class="book-title">Vellum</h2>
+            <span class="book-author">OPEN A PDF TO BEGIN</span>
+          </div>
+        </div>
+
+        <span id="shelf-doc-name" class="shelf-label shelf-bottom-left">NO RECENT EDITION</span>
+        <span id="shelf-counter" class="shelf-label shelf-bottom-right">00 / 00</span>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      VELLUM &nbsp;/&nbsp; PDF READER
+    </footer>
+  </section>
+
+  <!-- ===== TELA 2: LEITOR ===== -->
+  <section id="reader-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-go-home" class="logo-sm-btn" title="Voltar para a estante">Vellum</button>
+        <div class="doc-info">
+          <strong id="doc-title">Documento.pdf</strong>
+          <span id="page-status-top">Page 1 of 1</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-open-top" class="tool-btn">Open</button>
+        <button id="btn-zoom-out" class="tool-btn">−</button>
+        <span id="zoom-label">100%</span>
+        <button id="btn-zoom-in" class="tool-btn">+</button>
+        <button id="btn-theme-toggle" class="tool-btn">Theme ▾</button>
+      </div>
+
+      <div id="theme-menu" class="theme-menu hidden">
+        <div class="theme-menu-header">
+          <span>THEME</span>
+          <span id="btn-close-menu" style="cursor:pointer;">✕</span>
+        </div>
+        <button class="theme-option active" data-set-theme="lace">
+          <div class="swatch" style="background-image: url('./themes/VellumLace.jpg');"></div>
+          <div>
+            <div><strong>Vellum Lace</strong></div>
+            <small>Light · Lace</small>
+          </div>
+        </button>
+        <button class="theme-option" data-set-theme="noir">
+          <div class="swatch" style="background-image: url('./themes/VellumNoir.jpg');"></div>
+          <div>
+            <div><strong>Vellum Noir</strong></div>
+            <small>Dark · Leather</small>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <main class="reader-body">
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span>Thumbnails</span>
+          <span id="thumb-count">0</span>
+        </div>
+        <div id="thumbnails-container"></div>
+      </aside>
+
+      <div class="pdf-stage">
+        <div class="pdf-frame">
+          <canvas id="pdf-canvas"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <span id="footer-info">0 pages • Vellum Lace</span>
+      <div class="page-nav">
+        <button id="btn-prev">‹</button>
+        <span id="page-status-bottom">1 of 1</span>
+        <button id="btn-next">›</button>
+      </div>
+      <button id="btn-fit" class="fit-btn">Fit to Window</button>
+    </footer>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

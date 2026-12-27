@@ -1,0 +1,739 @@
+/* ===== VELLUM LACE (Tema Claro - Padrão) ===== */
+:root,
+[data-theme="lace"] {
+  --bg-app: #FBF5F0;
+  --bg-paper: #FFFAEF;
+  --bg-surface: #E0D4CC;
+  --bg-surface-hover: #CBB6A3;
+  --bg-overlay: #EFE1D8;
+  --bg-button-primary: #513B35;
+  --bg-button-primary-text: #FFFAEF;
+  --text-primary: #36281F;
+  --text-secondary: #685243;
+  --text-muted: #8A7067;
+  --border-color: #CBB6A3;
+  --theme-bg-image: url('./themes/VellumLace.jpg');
+  --shadow-card: 0 12px 32px rgba(54, 40, 31, 0.14);
+  --bg-frame: #E0D4CC;
+  --thumb-active-bg: #D7BFB1;
+  --thumb-active-border: #C6A98F;
+}
+
+/* ===== VELLUM NOIR (Tema Escuro) ===== */
+[data-theme="noir"] {
+  --bg-app: #42322E;
+  --bg-topbar: hsl(13, 13%, 14%, 0.99);     /* #513B35 · 34% */
+  --bg-bottombar: hsl(13, 13%, 14%, 0.88);  /* #28211F · 9% */
+  --bg-overlay: hsl(13, 13%, 14%, 0.8);      /* #28211F · 73% */
+  --bg-frame: #42322E;                       /* Moldura do PDF e miniaturas */
+  --bg-paper: #FFFAEF;
+  --bg-surface: #513B35;
+  --bg-surface-hover: #6C5444;
+  --bg-button-primary: #C6A98F;
+  --bg-button-primary-text: #36281F;
+  --text-primary: #FBF5F0;
+  --text-secondary: #E0D4CC;
+  --text-muted: #BCA48D;
+  --border-color: #6C5444;
+  --thumb-active-bg: #42322E;
+  --thumb-active-border: #6C5444;
+  --theme-bg-image: url('./themes/VellumNoir.jpg');
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-frame: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Classe utilitária para controlar as telas */
+.hidden {
+  display: none !important;
+}
+
+/* ===== TELA INICIAL (OPEN A PDF) ===== */
+/* ===== TELA INICIAL (FIEL AO PROTÓTIPO) ===== */
+#home-view {
+  display: grid;
+  grid-template-rows: 56px 1fr 44px;
+  height: 100vh;
+  background-color: #F8F3EB;
+  color: #302520;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px 0 86px;
+  -webkit-app-region: drag;
+}
+
+.home-logo {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #302520;
+}
+
+.home-tag {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #61504A;
+  font-weight: 500;
+}
+
+/* Grid principal */
+.home-main {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  padding: 18px 38px 8px 44px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Coluna esquerda: Hero centralizado e Recent Files ancorado embaixo */
+.home-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 8px 0 0;
+  min-height: 0;
+}
+
+.home-hero {
+  width: 100%;
+  max-width: 420px;
+  margin: auto 0; /* Centraliza Vellum + botões na altura da coluna */
+  text-align: left;
+}
+
+.brand-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 88px;
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 0.95;
+  text-align: left;
+  color: #302520;
+  margin-bottom: 34px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: #513B35;
+  color: #FBF5F0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #422F21;
+}
+
+.btn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-arrow {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.drop-zone {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px dashed #C6A98F;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #61504A;
+  font-size: 13px;
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  background-color: #EFE1D8;
+  border-color: #61504A;
+}
+
+/* Recent Files fixado na parte de baixo, alinhado com a base do couro */
+.recent-section {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #61504A;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.recent-empty {
+  padding: 16px;
+  border: 1px dashed #D7BFB1;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #61504A;
+  text-align: center;
+}
+
+.recent-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background-color: #FBF5F0;
+  border: 1px solid #D7BFB1;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.recent-card:hover {
+  border-color: #C6A98F;
+  background-color: #EFE1D8;
+}
+
+.recent-thumb {
+  width: 32px;
+  height: 44px;
+  border-radius: 3px;
+  object-fit: cover;
+  background-color: #302520;
+  border: 1px solid #D7BFB1;
+  flex-shrink: 0;
+}
+
+.recent-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-meta strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #302520;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-meta span {
+  display: block;
+  font-size: 11px;
+  color: #61504A;
+}
+
+.recent-arrow {
+  color: #61504A;
+  font-size: 14px;
+}
+
+/* Coluna Direita (Couro + capa com respiro proporcional) */
+.shelf-preview {
+  position: relative;
+  height: 100%;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(circle at center, rgba(24, 16, 12, 0.1) 0%, rgba(18, 12, 9, 0.5) 100%),
+    url('./themes/VellumNoir.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shelf-label {
+  position: absolute;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: rgba(251, 245, 240, 0.85);
+  font-weight: 500;
+  text-transform: uppercase;
+  max-width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shelf-top-left { top: 24px; left: 26px; }
+.shelf-bottom-left { bottom: 22px; left: 26px; }
+.shelf-bottom-right { bottom: 22px; right: 26px; }
+
+.shelf-card {
+  height: 68%; /* Garante espaço de couro igual em cima e embaixo */
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  background-color: #422F21;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.65),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.22s ease;
+}
+
+.shelf-card:hover {
+  transform: translateY(-4px);
+}
+
+.shelf-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shelf-card-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(198, 169, 143, 0.4);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #FBF5F0;
+}
+
+.book-genre,
+.book-author {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #C6A98F;
+}
+
+.book-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #FBF5F0;
+}
+
+/* Rodapé limpo */
+.home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #61504A;
+}
+
+/* Botão do logo no leitor para voltar à Home */
+.logo-sm-btn {
+  background: none;
+  border: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ===== TELA DO LEITOR ===== */
+#reader-view {
+  display: grid;
+  grid-template-rows: 56px 1fr 36px;
+  height: 100vh;
+}
+
+.topbar {
+  background-color: var(--bg-app);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 82px;
+  position: relative;
+  -webkit-app-region: drag;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar button,
+.topbar .theme-menu {
+  -webkit-app-region: no-drag;
+}
+
+.logo-sm {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.doc-info {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.doc-info strong {
+  color: var(--text-primary);
+  display: block;
+}
+
+.tool-btn {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+[data-theme="noir"] .tool-btn {
+  background: var(--bg-surface);
+}
+
+.reader-body {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  overflow: hidden;
+  background-image: var(--theme-bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+.sidebar {
+  background: var(--bg-overlay);
+  backdrop-filter: none;
+  border-right: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.thumb-item {
+  margin-bottom: 14px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.thumb-item.active {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+}
+
+.thumb-item canvas {
+  width: 100%;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.pdf-stage {
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 36px;
+}
+
+#pdf-canvas {
+  background: #FFFAEF;
+  box-shadow: var(--shadow-card);
+  border-radius: 2px;
+}
+
+.bottombar {
+  background-color: var(--bg-app);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.page-nav button {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+/* ===== MENU DE TEMAS (POPOVER) ===== */
+.theme-menu {
+  position: absolute;
+  top: 52px;
+  right: 20px;
+  width: 240px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+}
+
+.theme-menu-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.theme-option.active {
+  background: var(--bg-surface);
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-size: cover;
+  border: 1px solid var(--border-color);
+}
+
+.fit-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.fit-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Coluna esquerda: mais larga, aproximando os botões e o card da estante */
+.home-hero {
+  width: 100%;
+  max-width: none;
+  padding-right: 16px;
+}
+
+.brand-title {
+  font-size: 112px; /* Vellum bem maior */
+  letter-spacing: -2.5px;
+  margin-bottom: 38px;
+}
+
+.recent-section {
+  width: 100%;
+  max-width: none;
+  padding-right: 16px;
+}
+
+/* Frame fino em marrom ao redor do painel de couro */
+.shelf-preview {
+  border: 1.5px solid #513B35;
+  outline: 1px solid rgba(198, 169, 143, 0.35);
+  outline-offset: -8px;
+}
+
+/* Capa do livro menor, com mais couro visível em volta */
+.shelf-card {
+  height: 64%;
+  aspect-ratio: 2 / 3;
+}
+
+/* ===== MOLDURA E REFINOS DA TELA DO LEITOR ===== */
+.pdf-stage {
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 36px;
+}
+
+.pdf-frame {
+  margin: auto; /* Evita cortar o topo quando der zoom */
+  background-color: var(--bg-frame);
+  backdrop-filter: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px 28px;
+  box-shadow: var(--shadow-frame);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#pdf-canvas {
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-card);
+  border-radius: 2px;
+  display: block;
+}
+
+.sidebar {
+  background-color: var(--bg-overlay);
+  backdrop-filter: none;
+  border-right: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.thumb-item.active {
+  background: var(--thumb-active-bg);
+  border-color: var(--thumb-active-border);
+}
+
+.tool-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="lace"] .tool-btn {
+  background: rgba(255, 250, 239, 0.7);
+}
+
+[data-theme="noir"] .tool-btn {
+  background: rgba(81, 59, 53, 0.55);
+}
+
+/* ===== AJUSTES FINOS DO LEITOR (NOIR) ===== */
+[data-theme="noir"] #reader-view {
+  background-image: var(--theme-bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+[data-theme="noir"] .reader-body {
+  background-image: none; /* Evita duplicar a textura por baixo das barras */
+}
+
+[data-theme="noir"] .topbar {
+  background-color: var(--bg-topbar);
+  backdrop-filter: none;
+}
+
+[data-theme="noir"] .bottombar {
+  background-color: var(--bg-bottombar);
+  backdrop-filter: none;
+}
+
+[data-theme="noir"] .sidebar {
+  background-color: var(--bg-overlay);
+  backdrop-filter: none;
+  padding: 16px 14px;
+}
+
+/* Miniaturas menores e moldura mais quadrada */
+.thumb-item {
+  width: 124px;
+  min-height: 124px;
+  margin: 0 auto 14px;
+  padding: 10px 18px 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-item canvas {
+  width: 72px !important; /* Reduz o tamanho da miniatura dentro da moldura */
+  height: auto !important;
+  border-radius: 2px;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Moldura do PDF mais larga nas laterais ("mais gordinha") */
+.pdf-frame {
+  background-color: var(--bg-frame);
+  padding: 18px 46px; /* Aumenta o espaço lateral ao redor da página */
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
