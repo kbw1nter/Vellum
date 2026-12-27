@@ -1,29 +1,31 @@
 /* ===== VELLUM LACE (Tema Claro - Padrão) ===== */
 :root,
 [data-theme="lace"] {
-  --bg-app: #FBF5F0;
+  --bg-app: #F2E8D9;
+  --bg-topbar: hsl(36, 49%, 90%, 0.99);     
+  --bg-bottombar: hsl(36, 49%, 90%, 0.92);  
   --bg-paper: #FFFAEF;
-  --bg-surface: #E0D4CC;
+  --bg-surface: #EADAC7;
   --bg-surface-hover: #CBB6A3;
-  --bg-overlay: #EFE1D8;
+  --bg-overlay: hsl(36, 49%, 90%, 0.8);
   --bg-button-primary: #513B35;
   --bg-button-primary-text: #FFFAEF;
   --text-primary: #36281F;
   --text-secondary: #685243;
   --text-muted: #8A7067;
-  --border-color: #CBB6A3;
+  --border-color: hsl(32, 33%, 76%, 0.9);
   --theme-bg-image: url('./themes/VellumLace.jpg');
   --shadow-card: 0 12px 32px rgba(54, 40, 31, 0.14);
-  --bg-frame: #E0D4CC;
-  --thumb-active-bg: #D7BFB1;
-  --thumb-active-border: #C6A98F;
+  --bg-frame: #EFE4D3;
+  --thumb-active-bg: #E8D3BB;
+  --thumb-active-border: #AE8F71;
 }
 
 /* ===== VELLUM NOIR (Tema Escuro) ===== */
 [data-theme="noir"] {
   --bg-app: #42322E;
   --bg-topbar: hsl(13, 13%, 14%, 0.99);     /* #513B35 · 34% */
-  --bg-bottombar: hsl(13, 13%, 14%, 0.88);  /* #28211F · 9% */
+  --bg-bottombar: hsl(13, 13%, 14%, 0.92);  /* #28211F · 9% */
   --bg-overlay: hsl(13, 13%, 14%, 0.8);      /* #28211F · 73% */
   --bg-frame: #42322E;                       /* Moldura do PDF e miniaturas */
   --bg-paper: #FFFAEF;
@@ -34,9 +36,9 @@
   --text-primary: #FBF5F0;
   --text-secondary: #E0D4CC;
   --text-muted: #BCA48D;
-  --border-color: #6C5444;
+  --border-color: hsl(13, 13%, 35%, 0.9);
   --thumb-active-bg: #42322E;
-  --thumb-active-border: #6C5444;
+  --thumb-active-border: #66544F;
   --theme-bg-image: url('./themes/VellumNoir.jpg');
   --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.5);
   --shadow-frame: 0 18px 46px rgba(0, 0, 0, 0.55);
@@ -181,7 +183,7 @@ body {
 
 .drop-zone:hover,
 .drop-zone.dragover {
-  background-color: #EFE1D8;
+  background-color: #dcccc1;
   border-color: #61504A;
 }
 
@@ -229,8 +231,8 @@ body {
   align-items: center;
   gap: 12px;
   padding: 11px 14px;
-  background-color: #FBF5F0;
-  border: 1px solid #D7BFB1;
+  background-color: #FAF7F3;
+  border: 1px solid #DBCEC7;
   border-radius: 8px;
   cursor: pointer;
   text-align: left;
@@ -238,8 +240,8 @@ body {
 }
 
 .recent-card:hover {
-  border-color: #C6A98F;
-  background-color: #EFE1D8;
+  border-color: #7f6c65;
+  background-color: #dcccc1;
 }
 
 .recent-thumb {
@@ -262,7 +264,7 @@ body {
   font-size: 13px;
   font-weight: 600;
   color: #302520;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -622,7 +624,7 @@ body {
 
 /* Capa do livro menor, com mais couro visível em volta */
 .shelf-card {
-  height: 64%;
+  height: 68%;
   aspect-ratio: 2 / 3;
 }
 
