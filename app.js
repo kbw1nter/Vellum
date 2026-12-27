@@ -118,7 +118,7 @@ async function openRecentByPath(filePath) {
   await loadPDFFromBytes(result.data, result.name, result.path);
 }
 
-// ===== ABRIR ARQUIVO (DIÁLOGO NATIVO OU DRAG & DROP) =====
+// ===== ABRIR ARQUIVO =====
 async function openFileDialog() {
   const result = await window.vellumAPI.openPdfDialog();
   if (result) {
@@ -150,15 +150,25 @@ dropZone.addEventListener("drop", async (e) => {
   }
 });
 
-// ===== GERAR CAPA (PÁGINA 1) PARA SALVAR NOS RECENTES =====
+// ===== GERAR CAPA =====
 async function generateCoverThumbnail(doc) {
   const page = await doc.getPage(1);
-  const viewport = page.getViewport({ scale: 0.6 });
+  const dpr = Math.max(window.devicePixelRatio || 1, 2);
+  const baseViewport = page.getViewport({ scale: 1 });
+  const targetWidth = 420; // largura boa pro card "ON THE SHELF"
+  const scale = (targetWidth / baseViewport.width) * dpr;
+
+  const viewport = page.getViewport({ scale });
   const tempCanvas = document.createElement("canvas");
-  tempCanvas.width = viewport.width;
-  tempCanvas.height = viewport.height;
-  await page.render({ canvasContext: tempCanvas.getContext("2d"), viewport }).promise;
-  return tempCanvas.toDataURL("image/jpeg", 0.8);
+  tempCanvas.width = Math.floor(viewport.width);
+  tempCanvas.height = Math.floor(viewport.height);
+
+  await page.render({
+    canvasContext: tempCanvas.getContext("2d"),
+    viewport,
+  }).promise;
+
+  return tempCanvas.toDataURL("image/jpeg", 0.9);
 }
 
 // ===== CARREGAR PDF =====
@@ -170,22 +180,18 @@ async function loadPDFFromBytes(bytes, fileName, filePath) {
     document.getElementById("doc-title").textContent = fileName;
     document.getElementById("thumb-count").textContent = pdfDoc.numPages;
 
-    // 1. Primeiro exibe o leitor para que o .pdf-stage tenha tamanho real
     homeView.classList.add("hidden");
     readerView.classList.remove("hidden");
 
-    // 2. Agora calcula o scale com as dimensões reais da janela
     const firstPage = await pdfDoc.getPage(1);
     const unscaled = firstPage.getViewport({ scale: 1 });
     const stage = document.querySelector(".pdf-stage");
-    const maxW = stage.clientWidth - 190; // Desconta a moldura mais larga nas laterais
-    const maxH = stage.clientHeight - 96; // Deixa margem em cima e embaixo
+    const maxW = stage.clientWidth - 190; 
+    const maxH = stage.clientHeight - 96; 
     scale = Math.max(0.25, Math.min(0.65, maxW / unscaled.width, maxH / unscaled.height));
 
-    // 3. Renderiza a página 1
     await renderPage(currentPage);
 
-    // 4. Salva nos Recent Files com a capa da página 1
     if (filePath) {
       const cover = await generateCoverThumbnail(pdfDoc);
       saveRecentFile({
@@ -196,7 +202,6 @@ async function loadPDFFromBytes(bytes, fileName, filePath) {
       });
     }
 
-    // 5. Carrega miniaturas laterais em segundo plano
     renderThumbnails();
   } catch (err) {
     console.error("Erro ao abrir PDF:", err);
@@ -204,7 +209,7 @@ async function loadPDFFromBytes(bytes, fileName, filePath) {
   }
 }
 
-// ===== RENDERIZAR PÁGINA (RETINA / NÍTIDA) =====
+// ===== RENDERIZAR PÁGINA =====
 async function renderPage(num) {
   if (!pdfDoc) return;
   const page = await pdfDoc.getPage(num);
@@ -324,7 +329,7 @@ function applyTypedZoom() {
 zoomInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
-    zoomInput.blur(); // aciona o blur abaixo e aplica o zoom
+    zoomInput.blur(); 
   } else if (e.key === "Escape") {
     zoomInput.value = `${Math.round(scale * 100)}%`;
     zoomInput.blur();
@@ -346,7 +351,7 @@ if (btnFit) {
 
     scale = Math.max(
       0.25,
-      Math.min(0.65, availableWidth / unscaledViewport.width, availableHeight / unscaledViewport.height)
+      Math.min(MAX_ZOOM, availableWidth / unscaledViewport.width, availableHeight / unscaledViewport.height)
     );
     renderPage(currentPage);
   });
@@ -367,7 +372,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ===== MENU DE TEMAS (COM PERSISTÊNCIA) =====
+// ===== MENU DE TEMAS =====
 const THEME_STORAGE_KEY = "vellum_theme";
 const themeMenu = document.getElementById("theme-menu");
 
@@ -415,7 +420,7 @@ const btnSearchPrev = document.getElementById("btn-search-prev");
 const btnSearchNext = document.getElementById("btn-search-next");
 const btnSearchClose = document.getElementById("btn-search-close");
 
-let searchMatches = []; // guarda os números das páginas com resultado
+let searchMatches = []; 
 let searchIndex = -1;
 let lastQuery = "";
 
@@ -501,7 +506,6 @@ searchInput.addEventListener("keydown", async (e) => {
   }
 });
 
-// Atalho Cmd+F / Ctrl+F para abrir a busca no leitor
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
     if (!pdfDoc || readerView.classList.contains("hidden")) return;
@@ -510,8 +514,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Restaura o tema salvo ao abrir o app
 applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "lace");
 
-// Inicializa os Recent Files ao abrir o app
 renderHomeRecents();

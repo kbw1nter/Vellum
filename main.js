@@ -9,6 +9,7 @@ function createWindow() {
     minWidth: 920,
     minHeight: 620,
     title: 'Vellum',
+    icon: path.join(__dirname, 'assets', 'icon.jpg'),
     x: 160,
     y: 50,
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
@@ -53,11 +54,10 @@ ipcMain.handle('read-pdf-file', async (_event, filePath) => {
 });
 
 app.whenReady().then(() => {
+  if (process.platform === 'darwin' && app.dock) {
+    app.dock.setIcon(path.join(__dirname, 'assets', 'icon.jpg'));
+  }
   createWindow();
-
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
-  });
 });
 
 app.on('window-all-closed', () => {

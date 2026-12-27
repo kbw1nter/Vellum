@@ -1,4 +1,4 @@
-/* ===== VELLUM LACE (Tema Claro - Padrão) ===== */
+/* ===== VELLUM LACE ===== */
 :root,
 [data-theme="lace"] {
   --bg-app: #F2E8D9;
@@ -21,7 +21,7 @@
   --thumb-active-border: #AE8F71;
 }
 
-/* ===== VELLUM NOIR (Tema Escuro) ===== */
+/* ===== VELLUM NOIR ===== */
 [data-theme="noir"] {
   --bg-app: #28211F;
   --bg-topbar: hsl(13, 13%, 14%, 0.989);     
@@ -63,8 +63,7 @@ body {
   display: none !important;
 }
 
-/* ===== TELA INICIAL (OPEN A PDF) ===== */
-/* ===== TELA INICIAL (FIEL AO PROTÓTIPO) ===== */
+/* ===== OPEN A PDF ===== */
 #home-view {
   display: grid;
   grid-template-rows: 56px 1fr 44px;
@@ -118,7 +117,7 @@ body {
 .home-hero {
   width: 100%;
   max-width: 420px;
-  margin: auto 0; /* Centraliza Vellum + botões na altura da coluna */
+  margin: auto 0;
   text-align: left;
 }
 
@@ -187,7 +186,6 @@ body {
   border-color: #61504A;
 }
 
-/* Recent Files fixado na parte de baixo, alinhado com a base do couro */
 .recent-section {
   width: 100%;
   max-width: 420px;
@@ -281,7 +279,7 @@ body {
   font-size: 14px;
 }
 
-/* Coluna Direita (Couro + capa com respiro proporcional) */
+/* Coluna Direita */
 .shelf-preview {
   position: relative;
   height: 100%;
@@ -315,7 +313,7 @@ body {
 .shelf-bottom-right { bottom: 22px; right: 26px; }
 
 .shelf-card {
-  height: 68%; /* Garante espaço de couro igual em cima e embaixo */
+  height: 68%; 
   aspect-ratio: 2 / 3;
   padding: 0;
   background-color: #422F21;
@@ -392,7 +390,7 @@ body {
   padding: 0;
 }
 
-/* ===== TELA DO LEITOR ===== */
+/* ===== LEITOR ===== */
 #reader-view {
   display: grid;
   grid-template-rows: 56px 1fr 36px;
@@ -555,7 +553,7 @@ body {
   padding: 0 10px;
 }
 
-/* ===== MENU DE TEMAS (POPOVER) ===== */
+/* ===== POPOVER ===== */
 .theme-menu {
   position: absolute;
   top: 52px;
@@ -625,7 +623,7 @@ body {
   color: var(--text-primary);
 }
 
-/* Coluna esquerda: mais larga, aproximando os botões e o card da estante */
+/* Coluna esquerda */
 .home-hero {
   width: 100%;
   max-width: none;
@@ -633,7 +631,7 @@ body {
 }
 
 .brand-title {
-  font-size: 112px; /* Vellum bem maior */
+  font-size: 112px; 
   letter-spacing: -2.5px;
   margin-bottom: 38px;
 }
@@ -644,14 +642,12 @@ body {
   padding-right: 16px;
 }
 
-/* Frame fino em marrom ao redor do painel de couro */
 .shelf-preview {
   border: 1.5px solid #513B35;
   outline: 1px solid rgba(198, 169, 143, 0.35);
   outline-offset: -8px;
 }
 
-/* Capa do livro menor, com mais couro visível em volta */
 .shelf-card {
   height: 68%;
   aspect-ratio: 2 / 3;
@@ -667,7 +663,7 @@ body {
 }
 
 .pdf-frame {
-  margin: auto; /* Evita cortar o topo quando der zoom */
+  margin: auto; 
   background-color: var(--bg-frame);
   backdrop-filter: none;
   border: 1px solid var(--border-color);
@@ -731,7 +727,7 @@ body {
 }
 
 [data-theme="noir"] .reader-body {
-  background-image: none; /* Evita duplicar a textura por baixo das barras */
+  background-image: none; 
 }
 
 [data-theme="noir"] .topbar {
@@ -762,22 +758,21 @@ body {
 }
 
 .thumb-item canvas {
-  width: 72px !important; /* Reduz o tamanho da miniatura dentro da moldura */
+  width: 72px !important; 
   height: auto !important;
   border-radius: 2px;
   margin-bottom: 6px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
-/* Moldura do PDF mais larga nas laterais ("mais gordinha") */
 .pdf-frame {
   background-color: var(--bg-frame);
-  padding: 18px 46px; /* Aumenta o espaço lateral ao redor da página */
+  padding: 18px 46px; 
   border-radius: 8px;
   border: 1px solid var(--border-color);
 }
 
-/* ===== BOTÃO DE ABRIR/FECHAR MINIATURAS ===== */
+/* ===== BOTÃO MINIATURAS ===== */
 .sidebar-toggle-btn {
   width: 34px;
   height: 34px;
@@ -802,7 +797,6 @@ body {
   background-color: #513B35;
 }
 
-/* Estado recolhido da barra lateral */
 .reader-body.sidebar-hidden {
   grid-template-columns: 1fr;
 }
@@ -811,7 +805,7 @@ body {
   display: none;
 }
 
-/* ===== BARRA SUPERIOR DIREITA (OPEN, ZOOM UNIFICADO, LUPA) ===== */
+/* ===== OPEN, ZOOM UNIFICADO, LUPA ===== */
 .topbar-right {
   gap: 8px;
 }
@@ -829,7 +823,6 @@ body {
   gap: 7px;
 }
 
-/* Controle de zoom agrupado em um único botão */
 .zoom-group {
   height: 32px;
   display: inline-flex;
@@ -883,13 +876,12 @@ body {
   border-radius: 4px;
 }
 
-/* Botão quadrado da lupa */
 .search-btn {
   width: 32px;
   padding: 0;
 }
 
-/* ===== BARRA DE PESQUISA (POPOVER) ===== */
+/* ===== POPOVER ===== */
 .topbar .search-bar {
   -webkit-app-region: no-drag;
 }
