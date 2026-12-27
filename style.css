@@ -2,12 +2,12 @@
 :root,
 [data-theme="lace"] {
   --bg-app: #F2E8D9;
-  --bg-topbar: hsl(36, 49%, 90%, 0.99);     
+  --bg-topbar: hsl(36, 49%, 90%, 0.97);     
   --bg-bottombar: hsl(36, 49%, 90%, 0.92);  
   --bg-paper: #FFFAEF;
   --bg-surface: #EADAC7;
   --bg-surface-hover: #CBB6A3;
-  --bg-overlay: hsl(36, 49%, 90%, 0.8);
+  --bg-overlay: hsl(36, 49%, 90%, 0.76);
   --bg-button-primary: #513B35;
   --bg-button-primary-text: #FFFAEF;
   --text-primary: #36281F;
@@ -23,11 +23,11 @@
 
 /* ===== VELLUM NOIR (Tema Escuro) ===== */
 [data-theme="noir"] {
-  --bg-app: #42322E;
-  --bg-topbar: hsl(13, 13%, 14%, 0.99);     /* #513B35 · 34% */
-  --bg-bottombar: hsl(13, 13%, 14%, 0.92);  /* #28211F · 9% */
-  --bg-overlay: hsl(13, 13%, 14%, 0.8);      /* #28211F · 73% */
-  --bg-frame: #42322E;                       /* Moldura do PDF e miniaturas */
+  --bg-app: #28211F;
+  --bg-topbar: hsl(13, 13%, 14%, 0.989);     
+  --bg-bottombar: hsl(13, 13%, 14%, 0.97);  
+  --bg-overlay: hsl(13, 13%, 14%, 0.8);      
+  --bg-frame: #42322E;                       
   --bg-paper: #FFFAEF;
   --bg-surface: #513B35;
   --bg-surface-hover: #6C5444;
@@ -400,7 +400,7 @@ body {
 }
 
 .topbar {
-  background-color: var(--bg-app);
+  background-color: var(--bg-topbar);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -428,13 +428,17 @@ body {
 }
 
 .doc-info {
-  font-size: 13px;
+  font-size: 11px;          
   color: var(--text-secondary);
+  line-height: 1.2;
 }
 
 .doc-info strong {
   color: var(--text-primary);
   display: block;
+  font-size: 12.5px;        
+  font-weight: 500;        
+  margin-bottom: 3px;      
 }
 
 .tool-btn {
@@ -445,10 +449,6 @@ body {
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
-}
-
-[data-theme="noir"] .tool-btn {
-  background: var(--bg-surface);
 }
 
 .reader-body {
@@ -469,11 +469,34 @@ body {
 }
 
 .sidebar-title {
-  font-family: Georgia, serif;
-  font-size: 14px;
-  margin-bottom: 12px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 14px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+}
+
+#thumb-count {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: #FFF8ED;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 2px 8px;
+  min-width: 24px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+[data-theme="noir"] #thumb-count {
+  background-color: #513B35;
+  color: var(--text-primary);
+  border-color: transparent;
 }
 
 .thumb-item {
@@ -513,7 +536,7 @@ body {
 }
 
 .bottombar {
-  background-color: var(--bg-app);
+  background-color: var(--bg-bottombar);
   border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -586,11 +609,17 @@ body {
   border: none;
   color: var(--text-secondary);
   font-size: 12px;
+  line-height: 1;
   cursor: pointer;
   padding: 4px 6px;
   border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   transition: color 0.2s;
 }
+
+
 
 .fit-btn:hover {
   color: var(--text-primary);
@@ -677,11 +706,21 @@ body {
 }
 
 [data-theme="lace"] .tool-btn {
-  background: rgba(255, 250, 239, 0.7);
+  background: #FFF8ED;
 }
 
 [data-theme="noir"] .tool-btn {
-  background: rgba(81, 59, 53, 0.55);
+  background: #513B35;
+}
+
+[data-theme="lace"] #reader-view {
+  background-image: var(--theme-bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+[data-theme="lace"] .reader-body {
+  background-image: none;
 }
 
 /* ===== AJUSTES FINOS DO LEITOR (NOIR) ===== */
@@ -711,13 +750,11 @@ body {
   padding: 16px 14px;
 }
 
-/* Miniaturas menores e moldura mais quadrada */
 .thumb-item {
-  width: 124px;
-  min-height: 124px;
-  margin: 0 auto 14px;
-  padding: 10px 18px 8px;
-  border-radius: 6px;
+  width: 100%;
+  margin: 0 auto 8px;
+  padding: 10px 12px 8px;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -738,4 +775,179 @@ body {
   padding: 18px 46px; /* Aumenta o espaço lateral ao redor da página */
   border-radius: 8px;
   border: 1px solid var(--border-color);
+}
+
+/* ===== BOTÃO DE ABRIR/FECHAR MINIATURAS ===== */
+.sidebar-toggle-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background-color: #FFF8ED;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--bg-surface);
+}
+
+[data-theme="noir"] .sidebar-toggle-btn {
+  background-color: #513B35;
+}
+
+/* Estado recolhido da barra lateral */
+.reader-body.sidebar-hidden {
+  grid-template-columns: 1fr;
+}
+
+.reader-body.sidebar-hidden .sidebar {
+  display: none;
+}
+
+/* ===== BARRA SUPERIOR DIREITA (OPEN, ZOOM UNIFICADO, LUPA) ===== */
+.topbar-right {
+  gap: 8px;
+}
+
+.tool-btn {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+
+.tool-btn-icon {
+  gap: 7px;
+}
+
+/* Controle de zoom agrupado em um único botão */
+.zoom-group {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-theme="lace"] .zoom-group {
+  background: #FFF8ED;
+}
+
+[data-theme="noir"] .zoom-group {
+  background: #513B35;
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.zoom-btn:hover {
+  background: var(--bg-surface-hover);
+}
+
+.zoom-label {
+  width: 48px;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: text;
+}
+
+.zoom-label:focus {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+/* Botão quadrado da lupa */
+.search-btn {
+  width: 32px;
+  padding: 0;
+}
+
+/* ===== BARRA DE PESQUISA (POPOVER) ===== */
+.topbar .search-bar {
+  -webkit-app-region: no-drag;
+}
+
+.search-bar {
+  position: absolute;
+  top: 52px;
+  right: 98px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+}
+
+#search-input {
+  width: 190px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-paper);
+  color: #36281F;
+  font-size: 12.5px;
+  outline: none;
+}
+
+[data-theme="noir"] #search-input {
+  background: #28211F;
+  color: var(--text-primary);
+}
+
+.search-count {
+  min-width: 34px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.search-nav-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.search-nav-btn:hover {
+  background: var(--bg-surface);
 }

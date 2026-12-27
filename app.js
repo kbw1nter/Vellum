@@ -227,12 +227,22 @@ async function renderPage(num) {
 
   document.getElementById("page-status-top").textContent = `Page ${num} of ${pdfDoc.numPages}`;
   document.getElementById("page-status-bottom").textContent = `${num} of ${pdfDoc.numPages}`;
-  document.getElementById("zoom-label").textContent = `${Math.round(scale * 100)}%`;
+  document.getElementById("zoom-label").value = `${Math.round(scale * 100)}%`;
 
   updateFooter();
 
+  const sidebar = document.querySelector(".sidebar");
   document.querySelectorAll(".thumb-item").forEach((el, idx) => {
-    el.classList.toggle("active", idx + 1 === num);
+    const isActive = idx + 1 === num;
+    el.classList.toggle("active", isActive);
+    if (isActive && sidebar) {
+      const targetTop =
+        el.offsetTop - sidebar.clientHeight / 2 + el.clientHeight / 2;
+      sidebar.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth",
+      });
+    }
   });
 }
 
@@ -283,18 +293,45 @@ document.getElementById("btn-prev").onclick = () => {
 document.getElementById("btn-next").onclick = () => {
   if (pdfDoc && currentPage < pdfDoc.numPages) renderPage(++currentPage);
 };
-document.getElementById("btn-zoom-in").onclick = () => {
-  if (pdfDoc && scale < 2.5) {
-    scale += 0.15;
-    renderPage(currentPage);
+const ZOOM_STEP = 0.05; // 5% por clique (troque para 0.01 se quiser 1%)
+const MIN_ZOOM = 0.25;  // 25%
+const MAX_ZOOM = 2.5;   // 250%
+
+function setZoom(newScale) {
+  if (!pdfDoc) return;
+  scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(newScale * 100) / 100));
+  renderPage(currentPage);
+}
+
+document.getElementById("btn-zoom-in").onclick = () => setZoom(scale + ZOOM_STEP);
+document.getElementById("btn-zoom-out").onclick = () => setZoom(scale - ZOOM_STEP);
+
+const zoomInput = document.getElementById("zoom-label");
+zoomInput.addEventListener("focus", () => {
+  zoomInput.value = String(Math.round(scale * 100));
+  zoomInput.select();
+});
+
+function applyTypedZoom() {
+  const parsed = parseFloat(zoomInput.value.replace("%", "").trim());
+  if (!isNaN(parsed)) {
+    setZoom(parsed / 100);
+  } else {
+    zoomInput.value = `${Math.round(scale * 100)}%`;
   }
-};
-document.getElementById("btn-zoom-out").onclick = () => {
-  if (pdfDoc && scale > 0.5) {
-    scale -= 0.15;
-    renderPage(currentPage);
+}
+
+zoomInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    zoomInput.blur(); // aciona o blur abaixo e aplica o zoom
+  } else if (e.key === "Escape") {
+    zoomInput.value = `${Math.round(scale * 100)}%`;
+    zoomInput.blur();
   }
-};
+});
+
+zoomInput.addEventListener("blur", applyTypedZoom);
 
 const btnFit = document.getElementById("btn-fit");
 if (btnFit) {
@@ -304,10 +341,13 @@ if (btnFit) {
     const page = await pdfDoc.getPage(currentPage);
     const unscaledViewport = page.getViewport({ scale: 1 });
 
-    const availableWidth = stage.clientWidth - 64;
-    const availableHeight = stage.clientHeight - 64;
+    const availableWidth = stage.clientWidth - 190;
+    const availableHeight = stage.clientHeight - 96;
 
-    scale = Math.min(availableWidth / unscaledViewport.width, availableHeight / unscaledViewport.height);
+    scale = Math.max(
+      0.25,
+      Math.min(0.65, availableWidth / unscaledViewport.width, availableHeight / unscaledViewport.height)
+    );
     renderPage(currentPage);
   });
 }
@@ -356,6 +396,119 @@ function updateFooter() {
   const count = pdfDoc ? pdfDoc.numPages : 0;
   document.getElementById("footer-info").textContent = `${count} pages • ${themeName}`;
 }
+
+const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
+const readerBody = document.querySelector('.reader-body');
+
+if (toggleSidebarBtn && readerBody) {
+  toggleSidebarBtn.addEventListener('click', () => {
+    readerBody.classList.toggle('sidebar-hidden');
+  });
+}
+
+// ===== PESQUISA NO PDF =====
+const searchBar = document.getElementById("search-bar");
+const searchInput = document.getElementById("search-input");
+const searchCount = document.getElementById("search-count");
+const btnSearchToggle = document.getElementById("btn-search-toggle");
+const btnSearchPrev = document.getElementById("btn-search-prev");
+const btnSearchNext = document.getElementById("btn-search-next");
+const btnSearchClose = document.getElementById("btn-search-close");
+
+let searchMatches = []; // guarda os números das páginas com resultado
+let searchIndex = -1;
+let lastQuery = "";
+
+function openSearchBar() {
+  if (!pdfDoc) return;
+  themeMenu.classList.add("hidden");
+  searchBar.classList.remove("hidden");
+  searchInput.focus();
+  searchInput.select();
+}
+
+function closeSearchBar() {
+  searchBar.classList.add("hidden");
+  searchCount.textContent = "0/0";
+  searchMatches = [];
+  searchIndex = -1;
+  lastQuery = "";
+}
+
+async function runSearch(query) {
+  const clean = query.trim().toLowerCase();
+  if (!pdfDoc || !clean) {
+    searchMatches = [];
+    searchIndex = -1;
+    lastQuery = "";
+    searchCount.textContent = "0/0";
+    return;
+  }
+
+  lastQuery = clean;
+  searchMatches = [];
+  searchCount.textContent = "...";
+
+  for (let i = 1; i <= pdfDoc.numPages; i++) {
+    const page = await pdfDoc.getPage(i);
+    const textContent = await page.getTextContent();
+    const pageText = textContent.items.map((item) => item.str).join(" ").toLowerCase();
+    if (pageText.includes(clean)) {
+      searchMatches.push(i);
+    }
+  }
+
+  if (searchMatches.length === 0) {
+    searchIndex = -1;
+    searchCount.textContent = "0/0";
+    return;
+  }
+
+  searchIndex = 0;
+  currentPage = searchMatches[searchIndex];
+  await renderPage(currentPage);
+  searchCount.textContent = `${searchIndex + 1}/${searchMatches.length}`;
+}
+
+async function goToSearchResult(step) {
+  if (searchMatches.length === 0) return;
+  searchIndex = (searchIndex + step + searchMatches.length) % searchMatches.length;
+  currentPage = searchMatches[searchIndex];
+  await renderPage(currentPage);
+  searchCount.textContent = `${searchIndex + 1}/${searchMatches.length}`;
+}
+
+btnSearchToggle.addEventListener("click", () => {
+  if (searchBar.classList.contains("hidden")) openSearchBar();
+  else closeSearchBar();
+});
+
+btnSearchClose.addEventListener("click", closeSearchBar);
+btnSearchNext.addEventListener("click", () => goToSearchResult(1));
+btnSearchPrev.addEventListener("click", () => goToSearchResult(-1));
+
+searchInput.addEventListener("keydown", async (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const q = searchInput.value.trim().toLowerCase();
+    if (q !== lastQuery) {
+      await runSearch(q);
+    } else {
+      await goToSearchResult(e.shiftKey ? -1 : 1);
+    }
+  } else if (e.key === "Escape") {
+    closeSearchBar();
+  }
+});
+
+// Atalho Cmd+F / Ctrl+F para abrir a busca no leitor
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
+    if (!pdfDoc || readerView.classList.contains("hidden")) return;
+    e.preventDefault();
+    openSearchBar();
+  }
+});
 
 // Restaura o tema salvo ao abrir o app
 applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "lace");

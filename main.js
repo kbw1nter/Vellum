@@ -4,11 +4,13 @@ const fs = require('fs');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1200,
-    height: 800,
+    width: 1080,
+    height: 720,
     minWidth: 920,
     minHeight: 620,
     title: 'Vellum',
+    x: 160,
+    y: 50,
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     trafficLightPosition: { x: 18, y: 19 },
     webPreferences: {

@@ -86,6 +86,15 @@
     <header class="topbar">
       <div class="topbar-left">
         <button id="btn-go-home" class="logo-sm-btn" title="Voltar para a estante">Vellum</button>
+        <button id="toggle-sidebar-btn" class="sidebar-toggle-btn" title="Mostrar ou ocultar miniaturas" aria-label="Mostrar ou ocultar miniaturas">
+            <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="2" y="3.5" width="14" height="11"></rect>
+                <line x1="6.5" y1="3.5" x2="6.5" y2="14.5"></line>
+                <line x1="3.8" y1="6.5" x2="4.8" y2="6.5"></line>
+                <line x1="3.8" y1="9" x2="4.8" y2="9"></line>
+                <line x1="3.8" y1="11.5" x2="4.8" y2="11.5"></line>
+            </svg>
+        </button>
         <div class="doc-info">
           <strong id="doc-title">Documento.pdf</strong>
           <span id="page-status-top">Page 1 of 1</span>
@@ -93,10 +102,33 @@
       </div>
 
       <div class="topbar-right">
-        <button id="btn-open-top" class="tool-btn">Open</button>
-        <button id="btn-zoom-out" class="tool-btn">−</button>
-        <span id="zoom-label">100%</span>
-        <button id="btn-zoom-in" class="tool-btn">+</button>
+        <button id="btn-open-top" class="tool-btn tool-btn-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Open</span>
+        </button>
+
+        <div class="zoom-group">
+          <button id="btn-zoom-out" class="zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+          <input
+            id="zoom-label"
+            class="zoom-label"
+            type="text"
+            value="100%"
+            title="Clique para digitar o zoom (%)"
+            aria-label="Porcentagem de zoom"
+          />
+          <button id="btn-zoom-in" class="zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+        </div>
+
+        <button id="btn-search-toggle" class="tool-btn search-btn" title="Pesquisar no PDF" aria-label="Pesquisar no PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+
         <button id="btn-theme-toggle" class="tool-btn">Theme ▾</button>
       </div>
 
@@ -119,6 +151,18 @@
             <small>Dark · Leather</small>
           </div>
         </button>
+      </div>
+      <div id="search-bar" class="search-bar hidden">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Buscar no PDF..."
+          autocomplete="off"
+        />
+        <span id="search-count" class="search-count">0/0</span>
+        <button id="btn-search-prev" class="search-nav-btn" title="Anterior">‹</button>
+        <button id="btn-search-next" class="search-nav-btn" title="Próximo">›</button>
+        <button id="btn-search-close" class="search-nav-btn" title="Fechar">✕</button>
       </div>
     </header>
 
@@ -145,7 +189,15 @@
         <span id="page-status-bottom">1 of 1</span>
         <button id="btn-next">›</button>
       </div>
-      <button id="btn-fit" class="fit-btn">Fit to Window</button>
+      <button id="btn-fit" class="fit-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M4 9V4h5"></path>
+          <path d="M15 4h5v5"></path>
+          <path d="M20 15v5h-5"></path>
+          <path d="M9 20H4v-5"></path>
+        </svg>
+        <span>Fit to Window</span>
+      </button>
     </footer>
   </section>
 
